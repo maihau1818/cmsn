@@ -1,0 +1,126 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body, html {
+    width: 100%; 
+    height: 100vh;
+    background-color: #000;
+    overflow: hidden;
+
+    /* --- CÁC LỆNH KHÓA ĐẶC TRỊ CHO iPHONE --- */
+    -webkit-touch-callout: none; /* Chống đè ngón tay hiện menu Lưu ảnh/Copy */
+    -webkit-user-select: none;   /* Chống bôi đen chữ */
+    user-select: none;
+    overscroll-behavior-y: none; /* Chống vuốt xuống để tải lại trang */
+    touch-action: pan-x pan-y;   /* Chống chạm 2 lần phóng to màn hình */
+}
+
+.screen { 
+    width: 100%; 
+    height: 100vh; 
+    display: none; 
+    overflow-y: auto; 
+    -webkit-overflow-scrolling: touch;
+}
+
+/* --- MÀN 1: FACEBOOK FAKE --- */
+#screen-trap {
+    background-color: #c9ccd1;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #050505;
+}
+#screen-trap.active { display: block; }
+
+.fb-header { background: #fff; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.fb-logo { color: #1877f2; font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+.fb-icons i { font-size: 20px; color: #050505; margin-left: 10px; background: #e4e6eb; padding: 10px; border-radius: 50%; }
+.fb-spacing { height: 10px; background-color: #c9ccd1; }
+.fb-post { background: #fff; padding-top: 12px; }
+.post-header { display: flex; align-items: center; padding: 0 15px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; margin-right: 10px; }
+.post-info { display: flex; flex-direction: column; flex-grow: 1; }
+.page-name { font-weight: 700; font-size: 15px; }
+.post-time { font-size: 13px; color: #65676b; margin-top: 2px; }
+.dots { color: #65676b; font-size: 18px; }
+.post-content { padding: 12px 15px; font-size: 15px; line-height: 1.4; }
+
+.trigger-hack { cursor: pointer; }
+.fake-link-box { border-top: 1px solid #ced0d4; border-bottom: 1px solid #ced0d4; }
+.blurred-img { height: 220px; background: #111; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; opacity: 0.9; border-bottom: 1px solid #ced0d4; }
+.link-info { padding: 10px 15px; background-color: #f0f2f5; }
+.link-domain { display: block; font-size: 12px; color: #65676b; text-transform: uppercase; }
+.link-title { display: block; font-weight: 600; font-size: 15px; margin-top: 3px; }
+.post-actions { display: flex; justify-content: space-between; padding: 5px 15px; margin-top: 5px; border-bottom: 1px solid #ced0d4; }
+.post-actions div { flex: 1; text-align: center; padding: 8px 0; color: #65676b; font-weight: 600; font-size: 14px; }
+
+/* --- MÀN 2: HACKER --- */
+#screen-hack.active, #screen-reveal.active {
+    display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;
+}
+
+.terminal {
+    width: 100%; color: #0f0;
+    font-family: 'Courier New', Courier, monospace; font-size: 15px; text-align: left;
+    margin-bottom: 30px;
+}
+
+#ransom-box { text-align: center; margin-top: 20px; font-family: 'Courier New', Courier, monospace; }
+.blink-red { color: red; font-size: 20px; margin-bottom: 10px; animation: blinker 0.5s linear infinite; }
+#ransom-box p { color: white; font-size: 14px; margin-bottom: 15px; }
+#btn-ransom {
+    padding: 15px; background: red; color: white; border: none; font-size: 16px;
+    font-weight: bold; border-radius: 5px; animation: shake 0.5s infinite;
+    cursor: pointer; box-shadow: 0 0 15px red;
+    touch-action: manipulation;
+}
+
+/* --- MÀN 3: REVEAL --- */
+#screen-reveal {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    /* Font hệ thống, nét và thẳng, cực dễ đọc */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+    color: #333; 
+    text-align: center;
+}
+.reveal-content {
+    background: rgba(255,255,255,0.95); 
+    padding: 25px 20px; 
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+    max-width: 400px; 
+    margin: 0 auto;
+}
+.reveal-content h1 { 
+    color: #ff4757; 
+    font-size: 24px; 
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* Bức ảnh kỷ niệm ở màn chúc mừng */
+.good-img {
+    width: 90%; 
+    border-radius: 10px; 
+    margin: 15px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    /* Cho phép giữ tay để lưu ảnh về điện thoại */
+    -webkit-touch-callout: default; 
+}
+
+/* Chỉnh chữ đoạn văn dài đọc cực sướng mắt */
+.message { 
+    font-size: 16px; 
+    line-height: 1.6; /* Giãn dòng ra */
+    font-weight: 500; 
+    color: #333; 
+    text-align: left; /* Căn trái nhìn giống đang đọc tin nhắn, không bị lởm chởm */
+    padding: 10px;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes blinker { 50% { opacity: 0; } }
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}

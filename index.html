@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Facebook</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <audio id="myAudio" src="assets/voice.mp3"></audio>
+    <audio id="alarmAudio" src="assets/baodong.mp3" loop></audio>
+
+    <!-- MÀN 1: FACEBOOK FAKE -->
+    <div id="screen-trap" class="screen active">
+        <div class="fb-header">
+            <div class="fb-logo">facebook</div>
+            <div class="fb-icons">
+                <i class="fas fa-search"></i>
+                <i class="fab fa-facebook-messenger"></i>
+            </div>
+        </div>
+
+        <div class="fb-spacing"></div>
+
+        <div class="fb-post">
+            <div class="post-header">
+                <img src="https://ui-avatars.com/api/?name=CF&background=random" class="avatar">
+                <div class="post-info">
+                    <span class="page-name">Góc Khuất Sinh Viên - Confessions</span>
+                    <span class="post-time">Vừa xong · <i class="fas fa-globe-americas" style="font-size:11px;"></i></span>
+                </div>
+                <i class="fas fa-ellipsis-h dots"></i>
+            </div>
+            
+            <div class="post-content">
+                <p>🚨 <b>[GÓC TIẾT LỘ BÍ MẬT]</b> 🚨<br><br>
+                Ai là bạn của cô gái trẻ trung xinh đẹp <b>Trâm Anh</b> thì vào nhận người quen nhé. Bề ngoài tỏ ra bình thường mà sau lưng lại có những bí mật động trời thế này đây... 😱<br><br>
+                Admin vừa khôi phục được 1 đoạn ghi âm bị xóa và dữ liệu mật. Link full không che bên dưới, anh em vào nghe nhanh trước khi bị gỡ!!! 👇👇👇</p>
+            </div>
+
+            <!-- NÚT BẤM DÍNH BẪY -->
+            <div class="fake-link-box trigger-hack">
+                <div class="blurred-img">
+                    <i class="fas fa-play-circle" style="font-size: 50px; margin-bottom: 10px;"></i>
+                    <span>Nội dung nhạy cảm. Nhấn để phát video.</span>
+                </div>
+                <div class="link-info">
+                    <span class="link-domain">drive.google.com</span>
+                    <span class="link-title">Video_Ghi_Am_Bi_Mat_Cua_Tram_Anh.mp4</span>
+                </div>
+            </div>
+
+            <div class="post-actions trigger-hack">
+                <div><i class="far fa-thumbs-up"></i> Thích</div>
+                <div><i class="far fa-comment"></i> Bình luận</div>
+                <div><i class="fas fa-share"></i> Chia sẻ</div>
+            </div>
+        </div>
+        <div class="fb-spacing" style="height: 100vh;"></div>
+    </div>
+
+    <!-- MÀN 2: HACKER CẢNH BÁO -->
+    <div id="screen-hack" class="screen">
+        <div class="terminal">
+            <div id="hacker-text"></div>
+        </div>
+        
+        <div id="ransom-box" style="display: none;">
+            <h2 class="blink-red">CẢNH BÁO TIÊU HỦY DỮ LIỆU!</h2>
+            <p style="color: yellow; font-weight: bold;">CẢNH BÁO: TẮT TRÌNH DUYỆT SẼ XÓA TOÀN BỘ iCLOUD NGAY LẬP TỨC!</p>
+            <p>Thời gian đếm ngược trước khi format bộ nhớ:</p>
+            <!-- Đồng hồ đếm ngược sinh tử -->
+            <div id="countdown-timer" style="font-size: 50px; color: red; font-weight: bold; margin: 10px 0;">10.00</div>
+            <button id="btn-ransom">BẤM ĐỂ HỦY LỆNH XÓA</button>
+        </div>
+    </div>
+
+    <!-- MÀN 3: LỘ DIỆN & CẢM ĐỘNG -->
+    <div id="screen-reveal" class="screen">
+        <div class="reveal-content">
+            <h1>🎉 HAPPY BIRTHDAY! 🎉</h1>
+            <img src="assets/anh-ki-niem.jpg" alt="Ảnh đẹp" class="good-img">
+            
+            <div class="message">
+                Yoo Bro thời gian trôi cũng nhanh phết nhỉ nhớ hồi còn ở gần nhà ae ta cùng nhau chiến con game bài tứ sắc dù éo biết chơi, học tiểu học dm tao còn nhớ bị con nhỏ ất ơ nào bắt nạt mà giờ nó hai mươi chục tủi rồi.<br><br>
+                Thôi thì Chúc Trâm Anh tuổi mới luôn vui vẻ, cười thật nhiều, xinh đẹp hơn mỗi ngày, tiền vô ào ào như nước 💸. Mong là tụi mình dù sau này có bận rộn thế nào thì vẫn luôn là best friend không thể thay thế.<br><br>
+                <i>(cc éo biết chúc sao hết nên từ chỗ "thôi thì" là chat GPT)</i> 😂
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
